@@ -9,29 +9,68 @@ import net.minecraft.resources.ResourceKey
 import net.minecraft.world.item.CreativeModeTabs
 import net.minecraft.world.item.Item
 import net.minecraft.world.item.Rarity
+import net.minecraft.world.item.ToolMaterial
 
 object ModItems {
-    val HEART_KEY: ResourceKey<Item> = ResourceKey.create(
-        Registries.ITEM,
-        Legendaruitem.id("heart")
-    )
-
+    val HEART_KEY: ResourceKey<Item> = ResourceKey.create(Registries.ITEM, Legendaruitem.id("heart"))
     val HEART: Item = Registry.register(
         BuiltInRegistries.ITEM,
         HEART_KEY,
-        HeartItem(
+        HeartItem(Item.Properties().setId(HEART_KEY).rarity(Rarity.EPIC).fireResistant().stacksTo(16))
+    )
+
+    val SMELTING_PICKAXE_KEY: ResourceKey<Item> = ResourceKey.create(Registries.ITEM, Legendaruitem.id("smelting_pickaxe"))
+    val SMELTING_PICKAXE: Item = Registry.register(
+        BuiltInRegistries.ITEM,
+        SMELTING_PICKAXE_KEY,
+        SmeltingPickaxeItem(
             Item.Properties()
-                .setId(HEART_KEY)
-                .rarity(Rarity.EPIC) // Фиолетовое название
-                .fireResistant()     // Не горит в лаве
-                .stacksTo(16)
+                .setId(SMELTING_PICKAXE_KEY)
+                .pickaxe(ToolMaterial.NETHERITE, 1.0f, -2.8f)
+                .enchantable(15)
+                .rarity(Rarity.EPIC)
+                .fireResistant()
         )
     )
 
+    val DRILL_3X3_KEY: ResourceKey<Item> = ResourceKey.create(Registries.ITEM, Legendaruitem.id("drill_upgrade_3x3"))
+    val DRILL_3X3: Item = Registry.register(
+        BuiltInRegistries.ITEM,
+        DRILL_3X3_KEY,
+        DrillUpgradeItem(radius = 1, Item.Properties().setId(DRILL_3X3_KEY).rarity(Rarity.UNCOMMON).stacksTo(1))
+    )
+
+    val DRILL_5X5_KEY: ResourceKey<Item> = ResourceKey.create(Registries.ITEM, Legendaruitem.id("drill_upgrade_5x5"))
+    val DRILL_5X5: Item = Registry.register(
+        BuiltInRegistries.ITEM,
+        DRILL_5X5_KEY,
+        DrillUpgradeItem(radius = 2, Item.Properties().setId(DRILL_5X5_KEY).rarity(Rarity.RARE).stacksTo(1))
+    )
+
+    val DRILL_7X7_KEY: ResourceKey<Item> = ResourceKey.create(Registries.ITEM, Legendaruitem.id("drill_upgrade_7x7"))
+    val DRILL_7X7: Item = Registry.register(
+        BuiltInRegistries.ITEM,
+        DRILL_7X7_KEY,
+        DrillUpgradeItem(radius = 3, Item.Properties().setId(DRILL_7X7_KEY).rarity(Rarity.EPIC).stacksTo(1))
+    )
+
+    val DRILL_9X9_KEY: ResourceKey<Item> = ResourceKey.create(Registries.ITEM, Legendaruitem.id("drill_upgrade_9x9"))
+    val DRILL_9X9: Item = Registry.register(
+        BuiltInRegistries.ITEM,
+        DRILL_9X9_KEY,
+        DrillUpgradeItem(radius = 4, Item.Properties().setId(DRILL_9X9_KEY).rarity(Rarity.EPIC).fireResistant().stacksTo(1))
+    )
+
     fun register() {
-        // Добавляем сердце во вкладку "Ингредиенты" в креативе
         ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.INGREDIENTS).register { entries ->
             entries.accept(HEART)
+        }
+        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.TOOLS_AND_UTILITIES).register { entries ->
+            entries.accept(SMELTING_PICKAXE)
+            entries.accept(DRILL_3X3)
+            entries.accept(DRILL_5X5)
+            entries.accept(DRILL_7X7)
+            entries.accept(DRILL_9X9)
         }
     }
 }

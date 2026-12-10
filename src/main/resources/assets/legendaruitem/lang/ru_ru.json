@@ -1,3 +1,8 @@
 {
-  "item.legendaruitem.heart": "Сердце"
+  "item.legendaruitem.heart": "Сердце",
+  "item.legendaruitem.smelting_pickaxe": "Плавильная кирка",
+  "item.legendaruitem.drill_upgrade_3x3": "Модуль бура (3×3)",
+  "item.legendaruitem.drill_upgrade_5x5": "Модуль бура (5×5)",
+  "item.legendaruitem.drill_upgrade_7x7": "Модуль бура (7×7)",
+  "item.legendaruitem.drill_upgrade_9x9": "Модуль бура (9×9)"
 }

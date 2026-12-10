@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "DMD"
+  ],
+  "key": {
+    "M": "legendaruitem:drill_upgrade_5x5",
+    "D": "minecraft:diamond_block"
+  },
+  "result": {
+    "id": "legendaruitem:drill_upgrade_7x7",
+    "count": 1
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    " P ",
+    "B B"
+  ],
+  "key": {
+    "P": "minecraft:netherite_pickaxe",
+    "B": "minecraft:bucket"
+  },
+  "result": {
+    "id": "legendaruitem:smelting_pickaxe",
+    "count": 1
+  }
+}

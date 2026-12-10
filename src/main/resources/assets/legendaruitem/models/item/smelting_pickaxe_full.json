@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "legendaruitem:item/smelting_pickaxe_full"
+  }
+}

@@ -1,5 +1,6 @@
 package legendaru.item
 
+import legendaru.item.config.ModConfig
 import legendaru.item.event.ModEvents
 import legendaru.item.item.ModItems
 import legendaru.item.network.HeartAnimationPayload
@@ -13,7 +14,8 @@ object Legendaruitem : ModInitializer {
 	private val LOGGER = LoggerFactory.getLogger(MOD_ID)
 
 	override fun onInitialize() {
-		// Регистрируем сетевой пакет (от сервера к клиенту)
+		ModConfig.load()
+
 		PayloadTypeRegistry.playS2C().register(
 			HeartAnimationPayload.TYPE,
 			HeartAnimationPayload.STREAM_CODEC

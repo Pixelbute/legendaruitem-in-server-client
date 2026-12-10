@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "IMI"
+  ],
+  "key": {
+    "M": "legendaruitem:drill_upgrade_3x3",
+    "I": "minecraft:iron_block"
+  },
+  "result": {
+    "id": "legendaruitem:drill_upgrade_5x5",
+    "count": 1
+  }
+}
