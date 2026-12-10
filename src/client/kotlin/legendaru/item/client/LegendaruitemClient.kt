@@ -1,18 +1,78 @@
 package legendaru.item.client
 
+import com.mojang.blaze3d.platform.InputConstants
+import legendaru.item.Legendaruitem
+import legendaru.item.config.ModConfig
+import legendaru.item.item.ShadowBladeItem
 import legendaru.item.network.HeartAnimationPayload
+import legendaru.item.network.ShadowBladeUsePayload
+import legendaru.item.network.ShadowStealthSyncPayload
 import legendaru.item.screen.ModScreenHandlers
 import net.fabricmc.api.ClientModInitializer
+import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents
+import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking
+import net.minecraft.client.KeyMapping
 import net.minecraft.client.gui.screens.MenuScreens
 import net.minecraft.core.particles.ParticleTypes
+import net.minecraft.world.effect.MobEffects
+import net.minecraft.world.entity.LivingEntity
+import org.lwjgl.glfw.GLFW
 
 object LegendaruitemClient : ClientModInitializer {
+
+	private val CATEGORY = KeyMapping.Category.register(Legendaruitem.id("category"))
+	private lateinit var shadowBladeKey: KeyMapping
+
+	private val shadowStealthEntities = mutableMapOf<Int, Int>()
+
+	@JvmStatic
+	fun isFullShadowInvisible(entity:LivingEntity): Boolean {
+		return entity.hasEffect(MobEffects.INVISIBILITY) && shadowStealthEntities.containsKey(entity.id)
+	}
+
+	@JvmStatic
+	fun activateClientStealth(entityId: Int, durationTicks: Int) {
+		shadowStealthEntities[entityId] = durationTicks
+	}
+
 	override fun onInitializeClient() {
-		// Регистрация экрана инвентаря кирки
 		MenuScreens.register(ModScreenHandlers.PICKAXE_MENU, ::PickaxeScreen)
 
-		// Регистрация анимации сердца
+		shadowBladeKey = KeyBindingHelper.registerKeyBinding(
+			KeyMapping(
+				"key.legendaruitem.shadow_blade",
+				InputConstants.Type.MOUSE,
+				GLFW.GLFW_MOUSE_BUTTON_RIGHT,
+				CATEGORY
+			)
+		)
+
+		ClientTickEvents.END_CLIENT_TICK.register { client ->
+			val iterator = shadowStealthEntities.iterator()
+			while (iterator.hasNext()) {
+				val entry = iterator.next()
+				val left = entry.value - 1
+				if (left <= 0) iterator.remove() else entry.setValue(left)
+			}
+
+			while (shadowBladeKey.consumeClick()) {
+				val player = client.player ?: continue
+				if (player.mainHandItem.item is ShadowBladeItem || player.offhandItem.item is ShadowBladeItem) {
+					ClientPlayNetworking.send(ShadowBladeUsePayload.INSTANCE)
+					if (!player.cooldowns.isOnCooldown(player.mainHandItem) && !player.cooldowns.isOnCooldown(player.offhandItem)) {
+						activateClientStealth(player.id, ModConfig.data.shadowBladeInvisibilitySeconds * 20)
+					}
+				}
+			}
+		}
+
+		ClientPlayNetworking.registerGlobalReceiver(ShadowStealthSyncPayload.TYPE) { payload, context ->
+			context.client().execute {
+				activateClientStealth(payload.entityId, payload.durationTicks)
+			}
+		}
+
 		ClientPlayNetworking.registerGlobalReceiver(HeartAnimationPayload.TYPE) { payload, context ->
 			val client = context.client()
 			client.execute {

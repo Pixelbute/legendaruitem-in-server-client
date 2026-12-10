@@ -61,6 +61,20 @@ object ModItems {
         DrillUpgradeItem(radius = 4, Item.Properties().setId(DRILL_9X9_KEY).rarity(Rarity.EPIC).fireResistant().stacksTo(1))
     )
 
+    val SHADOW_BLADE_KEY: ResourceKey<Item> = ResourceKey.create(Registries.ITEM, Legendaruitem.id("shadow_blade"))
+    val SHADOW_BLADE: Item = Registry.register(
+        BuiltInRegistries.ITEM,
+        SHADOW_BLADE_KEY,
+        ShadowBladeItem(
+            Item.Properties()
+                .setId(SHADOW_BLADE_KEY)
+                .sword(ToolMaterial.NETHERITE, 4.0f, -2.2f)
+                .enchantable(15)
+                .rarity(Rarity.EPIC)
+                .fireResistant()
+        )
+    )
+
     fun register() {
         ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.INGREDIENTS).register { entries ->
             entries.accept(HEART)
@@ -71,6 +85,9 @@ object ModItems {
             entries.accept(DRILL_5X5)
             entries.accept(DRILL_7X7)
             entries.accept(DRILL_9X9)
+        }
+        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.COMBAT).register { entries ->
+            entries.accept(SHADOW_BLADE)
         }
     }
 }

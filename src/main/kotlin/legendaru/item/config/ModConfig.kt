@@ -10,7 +10,14 @@ object ModConfig {
 
     data class ConfigData(
         var smeltsPerLavaBucket: Int = 1000,
-        var maxLavaBuckets: Int = 2
+        var maxLavaBuckets: Int = 2,
+        var shadowBladeInvisibilitySeconds: Int = 60,
+        var shadowBladeSpeedSeconds: Int = 50,
+        var shadowBladeSpeedLevel: Int = 2,
+        var shadowBladeJumpBoostSeconds: Int = 50,
+        var shadowBladeJumpBoostLevel: Int = 2,
+        var shadowBladeCooldownSeconds: Int = 75,
+        var shadowBladeDurabilityCost: Int = 5
     )
 
     var data: ConfigData = ConfigData()

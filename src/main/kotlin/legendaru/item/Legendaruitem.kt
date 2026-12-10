@@ -3,10 +3,16 @@ package legendaru.item
 import legendaru.item.config.ModConfig
 import legendaru.item.event.ModEvents
 import legendaru.item.item.ModItems
+import legendaru.item.item.ShadowBladeItem
 import legendaru.item.network.HeartAnimationPayload
+import legendaru.item.network.ShadowBladeUsePayload
+import legendaru.item.network.ShadowStealthSyncPayload
+import legendaru.item.screen.ModScreenHandlers
 import net.fabricmc.api.ModInitializer
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry
+import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking
 import net.minecraft.resources.ResourceLocation
+import net.minecraft.world.InteractionHand
 import org.slf4j.LoggerFactory
 
 object Legendaruitem : ModInitializer {
@@ -21,6 +27,32 @@ object Legendaruitem : ModInitializer {
 			HeartAnimationPayload.STREAM_CODEC
 		)
 
+		PayloadTypeRegistry.playS2C().register(
+			ShadowStealthSyncPayload.TYPE,
+			ShadowStealthSyncPayload.STREAM_CODEC
+		)
+
+		PayloadTypeRegistry.playC2S().register(
+			ShadowBladeUsePayload.TYPE,
+			ShadowBladeUsePayload.STREAM_CODEC
+		)
+
+		ServerPlayNetworking.registerGlobalReceiver(ShadowBladeUsePayload.TYPE) { _, context ->
+			val player = context.player()
+			context.server().execute {
+				val mainHand = player.mainHandItem
+				val offHand = player.offhandItem
+
+				when {
+					mainHand.item is ShadowBladeItem ->
+						ShadowBladeItem.activate(player, mainHand, InteractionHand.MAIN_HAND)
+					offHand.item is ShadowBladeItem ->
+						ShadowBladeItem.activate(player, offHand, InteractionHand.OFF_HAND)
+				}
+			}
+		}
+
+		ModScreenHandlers.register()
 		ModItems.register()
 		ModEvents.register()
 
