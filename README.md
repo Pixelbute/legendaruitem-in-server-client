@@ -1,9 +1,7 @@
 # legendaruitem
-
-## Setup
-
-For setup instructions, please see the [Fabric Documentation page](https://docs.fabricmc.net/develop/getting-started/creating-a-project#setting-up) related to the IDE that you are using.
-
-## License
-
-This template is available under the CC0 license. Feel free to learn from it and incorporate it in your own projects.
+Этот мод добавляет **lifesteal** (кражу сердец).
+И несколько "легендарных" предметов.
+# Возможность использования
+его можно использовать либо в одиночной (на клиенте) либо в связке с сервером (сервер + клиент) для мультиплеера
+# Для особо умных
+**я знаю то что в одиночной игре мод ставится и на клиент и нас сервер**
