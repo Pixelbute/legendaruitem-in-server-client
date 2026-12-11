@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "legendaruitem:shadow_blade"
+    "legendaruitem:shadow_blade",
+    "legendaruitem:dragon_katana"
   ]
 }

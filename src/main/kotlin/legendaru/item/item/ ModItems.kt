@@ -75,6 +75,20 @@ object ModItems {
         )
     )
 
+    val DRAGON_KATANA_KEY: ResourceKey<Item> = ResourceKey.create(Registries.ITEM, Legendaruitem.id("dragon_katana"))
+    val DRAGON_KATANA: Item = Registry.register(
+        BuiltInRegistries.ITEM,
+        DRAGON_KATANA_KEY,
+        DragonKatanaItem(
+            Item.Properties()
+                .setId(DRAGON_KATANA_KEY)
+                .sword(ToolMaterial.NETHERITE, 7.0f, -2.4f)
+                .enchantable(15)
+                .rarity(Rarity.EPIC)
+                .fireResistant()
+        )
+    )
+
     fun register() {
         ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.INGREDIENTS).register { entries ->
             entries.accept(HEART)
@@ -88,6 +102,7 @@ object ModItems {
         }
         ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.COMBAT).register { entries ->
             entries.accept(SHADOW_BLADE)
+            entries.accept(DRAGON_KATANA)
         }
     }
 }

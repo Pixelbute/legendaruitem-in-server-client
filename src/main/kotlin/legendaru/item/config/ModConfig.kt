@@ -17,7 +17,10 @@ object ModConfig {
         var shadowBladeJumpBoostSeconds: Int = 50,
         var shadowBladeJumpBoostLevel: Int = 2,
         var shadowBladeCooldownSeconds: Int = 75,
-        var shadowBladeDurabilityCost: Int = 5
+        var shadowBladeDurabilityCost: Int = 5,
+        var dragonKatanaTeleportRadius: Double = 10.0,
+        var dragonKatanaCooldownSeconds: Int = 30,
+        var dragonKatanaDurabilityCost: Int = 2
     )
 
     var data: ConfigData = ConfigData()
