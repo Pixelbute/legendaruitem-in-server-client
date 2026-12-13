@@ -3,13 +3,19 @@ package legendaru.item.item
 import legendaru.item.Legendaruitem
 import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents
 import net.minecraft.core.Registry
+import net.minecraft.core.component.DataComponents
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.core.registries.Registries
 import net.minecraft.resources.ResourceKey
+import net.minecraft.util.Unit
+import net.minecraft.world.entity.EquipmentSlotGroup
+import net.minecraft.world.entity.ai.attributes.AttributeModifier
 import net.minecraft.world.item.CreativeModeTabs
 import net.minecraft.world.item.Item
 import net.minecraft.world.item.Rarity
 import net.minecraft.world.item.ToolMaterial
+import net.minecraft.world.entity.ai.attributes.Attributes
+import net.minecraft.world.item.component.ItemAttributeModifiers
 
 object ModItems {
     val HEART_KEY: ResourceKey<Item> = ResourceKey.create(Registries.ITEM, Legendaruitem.id("heart"))
@@ -89,6 +95,49 @@ object ModItems {
         )
     )
 
+    val THUNDER_AXE_KEY: ResourceKey<Item> = ResourceKey.create(Registries.ITEM, Legendaruitem.id("thunder_axe"))
+    val THUNDER_AXE: Item = Registry.register(
+        BuiltInRegistries.ITEM,
+        THUNDER_AXE_KEY,
+        ThunderAxeItem(
+            Item.Properties()
+                .setId(THUNDER_AXE_KEY)
+                .axe(ToolMaterial.NETHERITE, 7.0f, -2.8f)
+                .attributes(
+                    ItemAttributeModifiers.builder()
+                        .add(
+                            Attributes.MAX_HEALTH,
+                            AttributeModifier(
+                                Legendaruitem.id("thunder_axe_health"),
+                                20.0,
+                                AttributeModifier.Operation.ADD_VALUE
+                            ),
+                            EquipmentSlotGroup.HAND
+                        )
+                        .build()
+                )
+                .component(DataComponents.UNBREAKABLE, Unit.INSTANCE)
+                .enchantable(15)
+                .rarity(Rarity.EPIC)
+                .fireResistant()
+        )
+    )
+
+
+    val SCULK_CROSSBOW_KEY: ResourceKey<Item> = ResourceKey.create(Registries.ITEM, Legendaruitem.id("sculk_crossbow"))
+    val SCULK_CROSSBOW: Item = Registry.register(
+        BuiltInRegistries.ITEM,
+        SCULK_CROSSBOW_KEY,
+        SculkCrossbowItem(
+            Item.Properties()
+                .setId(SCULK_CROSSBOW_KEY)
+                .durability(650)
+                .enchantable(15)
+                .rarity(Rarity.EPIC)
+                .fireResistant()
+        )
+    )
+
     fun register() {
         ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.INGREDIENTS).register { entries ->
             entries.accept(HEART)
@@ -103,6 +152,11 @@ object ModItems {
         ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.COMBAT).register { entries ->
             entries.accept(SHADOW_BLADE)
             entries.accept(DRAGON_KATANA)
+            entries.accept(SCULK_CROSSBOW)
+        }
+        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.OP_BLOCKS).register { entries ->
+            entries.accept(THUNDER_AXE)
         }
     }
 }
+

@@ -2,14 +2,14 @@
 	"schemaVersion": 1,
 	"id": "legendaruitem",
 	"version": "${version}",
-	"name": "legendaruitem",
-	"description": "This is an example description! Tell everyone what your mod is about!",
+	"name": "Legendaru Item",
+	"description": "Легендарные предметы и артефакты.",
 	"authors": [
-		"Me!"
+		"legendaru"
 	],
 	"contact": {
-		"homepage": "https://fabricmc.net/",
-		"sources": "https://github.com/FabricMC/fabric-example-mod"
+		"homepage": "https://fabricmc.net",
+		"sources": "https://github.com"
 	},
 	"license": "CC0-1.0",
 	"icon": "assets/legendaruitem/icon.png",
@@ -27,9 +27,9 @@
 				"adapter": "kotlin"
 			}
 		],
-		"fabric-datagen": [
+		"modmenu": [
 			{
-				"value": "legendaru.item.client.LegendaruitemDataGenerator",
+				"value": "legendaru.item.client.ModMenuIntegration",
 				"adapter": "kotlin"
 			}
 		]
@@ -42,7 +42,7 @@
 		}
 	],
 	"depends": {
-		"fabricloader": ">=0.20.1",
+		"fabricloader": ">=0.16.0",
 		"minecraft": "~1.21.10",
 		"java": ">=21",
 		"fabric-api": "*",

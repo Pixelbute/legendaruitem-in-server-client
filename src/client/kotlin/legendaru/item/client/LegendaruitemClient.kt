@@ -3,8 +3,10 @@ package legendaru.item.client
 import com.mojang.blaze3d.platform.InputConstants
 import legendaru.item.Legendaruitem
 import legendaru.item.config.ModConfig
+import legendaru.item.entity.ModEntities
 import legendaru.item.item.ShadowBladeItem
 import legendaru.item.network.HeartAnimationPayload
+import legendaru.item.network.RecallThunderAxePayload
 import legendaru.item.network.ShadowBladeUsePayload
 import legendaru.item.network.ShadowStealthSyncPayload
 import legendaru.item.screen.ModScreenHandlers
@@ -14,6 +16,7 @@ import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking
 import net.minecraft.client.KeyMapping
 import net.minecraft.client.gui.screens.MenuScreens
+import net.minecraft.client.renderer.entity.EntityRenderers
 import net.minecraft.core.particles.ParticleTypes
 import net.minecraft.world.effect.MobEffects
 import net.minecraft.world.entity.LivingEntity
@@ -23,11 +26,15 @@ object LegendaruitemClient : ClientModInitializer {
 
 	private val CATEGORY = KeyMapping.Category.register(Legendaruitem.id("category"))
 	private lateinit var shadowBladeKey: KeyMapping
+	private lateinit var recallAxeKey: KeyMapping
 
 	private val shadowStealthEntities = mutableMapOf<Int, Int>()
 
 	@JvmStatic
-	fun isFullShadowInvisible(entity:LivingEntity): Boolean {
+	fun isFullShadowInvisible(
+		entity: LivingEntity
+	): Boolean {
+
 		return entity.hasEffect(MobEffects.INVISIBILITY) && shadowStealthEntities.containsKey(entity.id)
 	}
 
@@ -38,12 +45,23 @@ object LegendaruitemClient : ClientModInitializer {
 
 	override fun onInitializeClient() {
 		MenuScreens.register(ModScreenHandlers.PICKAXE_MENU, ::PickaxeScreen)
+		EntityRenderers.register(ModEntities.THUNDER_AXE, ::ThunderAxeRenderer)
+		EntityRenderers.register(ModEntities.SONIC_ARROW, ::SonicArrowRenderer)
 
 		shadowBladeKey = KeyBindingHelper.registerKeyBinding(
 			KeyMapping(
 				"key.legendaruitem.shadow_blade",
 				InputConstants.Type.MOUSE,
 				GLFW.GLFW_MOUSE_BUTTON_RIGHT,
+				CATEGORY
+			)
+		)
+
+		recallAxeKey = KeyBindingHelper.registerKeyBinding(
+			KeyMapping(
+				"key.legendaruitem.recall_thunder_axe",
+				InputConstants.Type.KEYSYM,
+				GLFW.GLFW_KEY_F8,
 				CATEGORY
 			)
 		)
@@ -63,6 +81,12 @@ object LegendaruitemClient : ClientModInitializer {
 					if (!player.cooldowns.isOnCooldown(player.mainHandItem) && !player.cooldowns.isOnCooldown(player.offhandItem)) {
 						activateClientStealth(player.id, ModConfig.data.shadowBladeInvisibilitySeconds * 20)
 					}
+				}
+			}
+
+			while (recallAxeKey.consumeClick()) {
+				if (client.player != null) {
+					ClientPlayNetworking.send(RecallThunderAxePayload.INSTANCE)
 				}
 			}
 		}

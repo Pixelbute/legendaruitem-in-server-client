@@ -11,16 +11,23 @@ object ModConfig {
     data class ConfigData(
         var smeltsPerLavaBucket: Int = 1000,
         var maxLavaBuckets: Int = 2,
-        var shadowBladeInvisibilitySeconds: Int = 60,
-        var shadowBladeSpeedSeconds: Int = 50,
+        var shadowBladeInvisibilitySeconds: Int = 45,
+        var shadowBladeSpeedSeconds: Int = 30,
         var shadowBladeSpeedLevel: Int = 2,
-        var shadowBladeJumpBoostSeconds: Int = 50,
-        var shadowBladeJumpBoostLevel: Int = 2,
-        var shadowBladeCooldownSeconds: Int = 75,
+        var shadowBladeCooldownSeconds: Int = 45,
         var shadowBladeDurabilityCost: Int = 5,
-        var dragonKatanaTeleportRadius: Double = 10.0,
+        var dragonKatanaTeleportDistance: Double = 5.0,
+        var dragonKatanaMaxCharges: Int = 2,
         var dragonKatanaCooldownSeconds: Int = 30,
-        var dragonKatanaDurabilityCost: Int = 2
+        var dragonKatanaDurabilityCost: Int = 2,
+        var thunderAxeThrowDamage: Double = 14.0,
+        var thunderAxeCooldownSeconds: Int = 5,
+        var thunderAxeDurabilityCost: Int = 2,
+        var thunderAxeStrikeOnHit: Boolean = true,
+        var sculkCrossbowDamage: Double = 7.0,
+        var sculkCrossbowCooldownSeconds: Int = 45,
+        var sculkCrossbowSculkRadius: Int = 3,
+        var sculkCrossbowDurabilityCost: Int = 2
     )
 
     var data: ConfigData = ConfigData()

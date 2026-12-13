@@ -1,6 +1,7 @@
 {
   "key.category.legendaruitem.category": "Legendaru Item",
   "key.legendaruitem.shadow_blade": "Способность Теневого клинка",
+  "key.legendaruitem.recall_thunder_axe": "Призвать Гром-секиру",
   "item.legendaruitem.heart": "Сердце",
   "item.legendaruitem.smelting_pickaxe": "Плавильная кирка",
   "item.legendaruitem.drill_upgrade_3x3": "Модуль бура (3×3)",
@@ -8,5 +9,7 @@
   "item.legendaruitem.drill_upgrade_7x7": "Модуль бура (7×7)",
   "item.legendaruitem.drill_upgrade_9x9": "Модуль бура (9×9)",
   "item.legendaruitem.shadow_blade": "Теневой клинок",
-  "item.legendaruitem.dragon_katana": "Катана Дракона"
+  "item.legendaruitem.dragon_katana": "Катана Дракона",
+  "item.legendaruitem.thunder_axe": "Гром-секира",
+  "item.legendaruitem.sculk_crossbow": "Скалковый арбалет"
 }
