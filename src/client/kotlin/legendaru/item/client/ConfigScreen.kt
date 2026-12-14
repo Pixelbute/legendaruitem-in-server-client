@@ -78,6 +78,14 @@ class ConfigScreen(private val parent: Screen?) : Screen(Component.literal("На
         entries += Entry.IntEntry("Скалковый арбалет: радиус скалка", { cfg.sculkCrossbowSculkRadius }, { cfg.sculkCrossbowSculkRadius = it })
         entries += Entry.IntEntry("Скалковый арбалет: расход прочности", { cfg.sculkCrossbowDurabilityCost }, { cfg.sculkCrossbowDurabilityCost = it })
 
+        // Гастер-Бластер
+        entries += Entry.DoubleEntry("Гастер-Бластер: общий урон (ХП)", { cfg.gasterBlasterDamage }, { cfg.gasterBlasterDamage = it })
+        entries += Entry.DoubleEntry("Гастер-Бластер: дальность луча", { cfg.gasterBlasterRange }, { cfg.gasterBlasterRange = it })
+        entries += Entry.IntEntry("Гастер-Бластер: перезарядка (сек)", { cfg.gasterBlasterCooldownSeconds }, { cfg.gasterBlasterCooldownSeconds = it })
+        entries += Entry.IntEntry("Гастер-Бластер: расход прочности", { cfg.gasterBlasterDurabilityCost }, { cfg.gasterBlasterDurabilityCost = it })
+
+        // Ограничения мира
+        entries += Entry.IntEntry("Максимум булав в мире", { cfg.maxMacesInWorld }, { cfg.maxMacesInWorld = it })
         val fieldX = this.width / 2 + 65
         val fieldWidth = 85
 

@@ -10,11 +10,11 @@ import net.minecraft.resources.ResourceKey
 import net.minecraft.util.Unit
 import net.minecraft.world.entity.EquipmentSlotGroup
 import net.minecraft.world.entity.ai.attributes.AttributeModifier
+import net.minecraft.world.entity.ai.attributes.Attributes
 import net.minecraft.world.item.CreativeModeTabs
 import net.minecraft.world.item.Item
 import net.minecraft.world.item.Rarity
 import net.minecraft.world.item.ToolMaterial
-import net.minecraft.world.entity.ai.attributes.Attributes
 import net.minecraft.world.item.component.ItemAttributeModifiers
 
 object ModItems {
@@ -24,6 +24,20 @@ object ModItems {
         HEART_KEY,
         HeartItem(Item.Properties().setId(HEART_KEY).rarity(Rarity.EPIC).fireResistant().stacksTo(16))
     )
+
+    val SOUL_KEY: ResourceKey<Item> = ResourceKey.create(Registries.ITEM, Legendaruitem.id("soul"))
+    val SOUL: Item = Registry.register(
+        BuiltInRegistries.ITEM,
+        SOUL_KEY,
+        Item(
+            Item.Properties()
+                .setId(SOUL_KEY)
+                .rarity(Rarity.EPIC)
+                .fireResistant()
+                .stacksTo(1)
+        )
+    )
+
 
     val SMELTING_PICKAXE_KEY: ResourceKey<Item> = ResourceKey.create(Registries.ITEM, Legendaruitem.id("smelting_pickaxe"))
     val SMELTING_PICKAXE: Item = Registry.register(
@@ -74,7 +88,7 @@ object ModItems {
         ShadowBladeItem(
             Item.Properties()
                 .setId(SHADOW_BLADE_KEY)
-                .sword(ToolMaterial.NETHERITE, 4.0f, -2.2f)
+                .sword(ToolMaterial.NETHERITE, 5.0f, -2.2f)
                 .enchantable(15)
                 .rarity(Rarity.EPIC)
                 .fireResistant()
@@ -88,7 +102,7 @@ object ModItems {
         DragonKatanaItem(
             Item.Properties()
                 .setId(DRAGON_KATANA_KEY)
-                .sword(ToolMaterial.NETHERITE, 7.0f, -2.4f)
+                .sword(ToolMaterial.NETHERITE, 5.0f, -2.4f)
                 .enchantable(15)
                 .rarity(Rarity.EPIC)
                 .fireResistant()
@@ -123,7 +137,6 @@ object ModItems {
         )
     )
 
-
     val SCULK_CROSSBOW_KEY: ResourceKey<Item> = ResourceKey.create(Registries.ITEM, Legendaruitem.id("sculk_crossbow"))
     val SCULK_CROSSBOW: Item = Registry.register(
         BuiltInRegistries.ITEM,
@@ -138,9 +151,27 @@ object ModItems {
         )
     )
 
+    val GASTER_BLASTER_KEY: ResourceKey<Item> = ResourceKey.create(Registries.ITEM, Legendaruitem.id("gaster_blaster"))
+    val GASTER_BLASTER: Item = Registry.register(
+        BuiltInRegistries.ITEM,
+        GASTER_BLASTER_KEY,
+        GasterBlasterItem(
+            Item.Properties()
+                .setId(GASTER_BLASTER_KEY)
+                .durability(500)
+                .enchantable(15)
+                .rarity(Rarity.EPIC)
+                .fireResistant()
+        )
+    )
+
     fun register() {
         ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.INGREDIENTS).register { entries ->
             entries.accept(HEART)
+        }
+        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.INGREDIENTS).register { entries ->
+            entries.accept(HEART)
+            entries.accept(SOUL)
         }
         ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.TOOLS_AND_UTILITIES).register { entries ->
             entries.accept(SMELTING_PICKAXE)
@@ -153,10 +184,10 @@ object ModItems {
             entries.accept(SHADOW_BLADE)
             entries.accept(DRAGON_KATANA)
             entries.accept(SCULK_CROSSBOW)
+            entries.accept(GASTER_BLASTER)
         }
         ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.OP_BLOCKS).register { entries ->
             entries.accept(THUNDER_AXE)
         }
     }
 }
-

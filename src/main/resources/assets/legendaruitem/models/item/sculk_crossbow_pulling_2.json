@@ -3,8 +3,7 @@
 	"credit": "Made with Blockbench",
 	"texture_size": [48, 80],
 	"textures": {
-		"15": "legendaruitem:item/sculk_crossbow",
-		"particle": "legendaruitem:item/sculk_crossbow"
+		"15": "sculk_crossbow"
 	},
 	"elements": [
 		{
@@ -203,9 +202,9 @@
 			}
 		},
 		{
-			"from": [-0.5, 4, 10.5],
-			"to": [12.5, 4.25, 10.75],
-			"rotation": {"angle": 40, "axis": "y", "origin": [-0.5, 4, 10.5]},
+			"from": [-0.5, 4, 11.5],
+			"to": [10.5, 4.25, 11.75],
+			"rotation": {"angle": 30, "axis": "y", "origin": [-0.5, 4, 11.5]},
 			"color": 5,
 			"faces": {
 				"north": {"uv": [0, 0.35, 5.33333, 0.4], "texture": "#missing"},
@@ -217,9 +216,9 @@
 			}
 		},
 		{
-			"from": [5.5, 4, 11.25],
-			"to": [18.5, 4.25, 11.5],
-			"rotation": {"angle": -40, "axis": "y", "origin": [19.5, 4, 11.5]},
+			"from": [6.75, 4, 13],
+			"to": [17.75, 4.25, 13.25],
+			"rotation": {"angle": -30, "axis": "y", "origin": [20.75, 4, 13.25]},
 			"color": 5,
 			"faces": {
 				"north": {"uv": [0, 0.35, 5.33333, 0.4], "texture": "#missing"},
@@ -244,11 +243,11 @@
 		},
 		"firstperson_righthand": {
 			"rotation": [-180, 9, -180],
-			"translation": [2.5, 5.25, -1]
+			"translation": [2.5, -3.75, -1]
 		},
 		"firstperson_lefthand": {
 			"rotation": [-180, 3, -180],
-			"translation": [1.5, 5.25, 1]
+			"translation": [1.5, -5.5, 1]
 		},
 		"ground": {
 			"translation": [0, 5, 0]

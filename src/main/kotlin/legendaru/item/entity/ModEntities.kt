@@ -35,5 +35,18 @@ object ModEntities {
             .build(SONIC_ARROW_KEY)
     )
 
+    val GASTER_BLASTER_KEY: ResourceKey<EntityType<*>> =
+        ResourceKey.create(Registries.ENTITY_TYPE, Legendaruitem.id("gaster_blaster"))
+
+    val GASTER_BLASTER: EntityType<GasterBlasterEntity> = Registry.register(
+        BuiltInRegistries.ENTITY_TYPE,
+        GASTER_BLASTER_KEY,
+        EntityType.Builder.of(::GasterBlasterEntity, MobCategory.MISC)
+            .sized(1.2f, 1.2f)
+            .clientTrackingRange(8)
+            .updateInterval(1)
+            .build(GASTER_BLASTER_KEY)
+    )
+
     fun register() {}
 }

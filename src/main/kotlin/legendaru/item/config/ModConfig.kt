@@ -27,7 +27,12 @@ object ModConfig {
         var sculkCrossbowDamage: Double = 7.0,
         var sculkCrossbowCooldownSeconds: Int = 45,
         var sculkCrossbowSculkRadius: Int = 3,
-        var sculkCrossbowDurabilityCost: Int = 2
+        var sculkCrossbowDurabilityCost: Int = 2,
+        var gasterBlasterDamage: Double = 19.0,
+        var gasterBlasterRange: Double = 50.0,
+        var gasterBlasterCooldownSeconds: Int = 20,
+        var gasterBlasterDurabilityCost: Int = 2,
+        var maxMacesInWorld: Int = 3
     )
 
     var data: ConfigData = ConfigData()
@@ -49,3 +54,4 @@ object ModConfig {
         CONFIG_FILE.writeText(GSON.toJson(data))
     }
 }
+

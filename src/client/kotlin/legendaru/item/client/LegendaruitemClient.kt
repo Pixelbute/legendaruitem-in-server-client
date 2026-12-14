@@ -4,6 +4,7 @@ import com.mojang.blaze3d.platform.InputConstants
 import legendaru.item.Legendaruitem
 import legendaru.item.config.ModConfig
 import legendaru.item.entity.ModEntities
+import legendaru.item.item.GasterBlasterItem
 import legendaru.item.item.ShadowBladeItem
 import legendaru.item.network.HeartAnimationPayload
 import legendaru.item.network.RecallThunderAxePayload
@@ -34,7 +35,6 @@ object LegendaruitemClient : ClientModInitializer {
 	fun isFullShadowInvisible(
 		entity: LivingEntity
 	): Boolean {
-
 		return entity.hasEffect(MobEffects.INVISIBILITY) && shadowStealthEntities.containsKey(entity.id)
 	}
 
@@ -47,6 +47,7 @@ object LegendaruitemClient : ClientModInitializer {
 		MenuScreens.register(ModScreenHandlers.PICKAXE_MENU, ::PickaxeScreen)
 		EntityRenderers.register(ModEntities.THUNDER_AXE, ::ThunderAxeRenderer)
 		EntityRenderers.register(ModEntities.SONIC_ARROW, ::SonicArrowRenderer)
+		EntityRenderers.register(ModEntities.GASTER_BLASTER, ::GasterBlasterRenderer)
 
 		shadowBladeKey = KeyBindingHelper.registerKeyBinding(
 			KeyMapping(
@@ -71,8 +72,20 @@ object LegendaruitemClient : ClientModInitializer {
 			while (iterator.hasNext()) {
 				val entry = iterator.next()
 				val left = entry.value - 1
-				if (left <= 0) iterator.remove() else entry.setValue(left)
+				if (left in Int.MIN_VALUE..0) iterator.remove() else entry.setValue(left)
 			}
+
+			// Блокировка движения и визуального поворота тела/головы, пока в руке Гастер-Бластер (без зума камеры)
+			val p = client.player
+			if (p != null && (p.mainHandItem.item is GasterBlasterItem || p.offhandItem.item is GasterBlasterItem)) {
+				p.zza = 0.0f
+				p.xxa = 0.0f
+				p.setJumping(false)
+				p.setDeltaMovement(0.0, p.deltaMovement.y.coerceAtMost(0.0), 0.0)
+				p.yBodyRot = p.yBodyRotO
+				p.yHeadRot = p.yHeadRotO
+			}
+
 
 			while (shadowBladeKey.consumeClick()) {
 				val player = client.player ?: continue

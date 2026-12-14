@@ -1,15 +1,22 @@
 {
-  "key.category.legendaruitem.category": "Legendaru Item",
-  "key.legendaruitem.shadow_blade": "Способность Теневого клинка",
-  "key.legendaruitem.recall_thunder_axe": "Призвать Гром-секиру",
   "item.legendaruitem.heart": "Сердце",
   "item.legendaruitem.smelting_pickaxe": "Плавильная кирка",
-  "item.legendaruitem.drill_upgrade_3x3": "Модуль бура (3×3)",
-  "item.legendaruitem.drill_upgrade_5x5": "Модуль бура (5×5)",
-  "item.legendaruitem.drill_upgrade_7x7": "Модуль бура (7×7)",
-  "item.legendaruitem.drill_upgrade_9x9": "Модуль бура (9×9)",
+  "item.legendaruitem.drill_upgrade_3x3": "Модуль бура 3×3",
+  "item.legendaruitem.drill_upgrade_5x5": "Модуль бура 5×5",
+  "item.legendaruitem.drill_upgrade_7x7": "Модуль бура 7×7",
+  "item.legendaruitem.drill_upgrade_9x9": "Модуль бура 9×9",
   "item.legendaruitem.shadow_blade": "Теневой клинок",
   "item.legendaruitem.dragon_katana": "Катана Дракона",
   "item.legendaruitem.thunder_axe": "Гром-секира",
-  "item.legendaruitem.sculk_crossbow": "Скалковый арбалет"
+  "item.legendaruitem.sculk_crossbow": "Скалковый арбалет",
+  "item.legendaruitem.gaster_blaster": "Гастер-Бластер",
+
+  "entity.legendaruitem.thunder_axe": "Гром-секира",
+  "entity.legendaruitem.sonic_arrow": "Звуковая волна Вардена",
+  "entity.legendaruitem.gaster_blaster": "Гастер-Бластер",
+
+  "key.category.legendaruitem.category": "Legendaru Item",
+  "key.legendaruitem.shadow_blade": "Теневой клинок: Скрытность",
+  "key.legendaruitem.recall_thunder_axe": "Гром-секира: Призвать обратно",
+  "item.legendaruitem.soul": "Душа"
 }

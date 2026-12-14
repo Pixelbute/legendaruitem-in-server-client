@@ -6,6 +6,7 @@ import legendaru.item.item.ModItems
 import legendaru.item.item.SmeltingPickaxeItem
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents
 import net.fabricmc.fabric.api.entity.event.v1.ServerPlayerEvents
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents
 import net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
@@ -32,6 +33,31 @@ object ModEvents {
                 HeartItem.updatePlayerHealthModifier(entity, -2.0)
                 entity.drop(ItemStack(ModItems.HEART), true, false)
                 entity.sendSystemMessage(Component.literal("§cВы потеряли 1 сердце!"))
+            }
+        }
+
+        // Определяем координаты ближайшего к спавну Древнего города при запуске сервера/мира
+        net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents.SERVER_STARTED.register { server ->
+            legendaru.item.world.SoulLimitSavedData.get(server)
+        }
+
+        // Добавляем единственную в мире Душу в центральный сундук (с зачарованным яблоком) ближайшего к спавну Древнего города
+        net.fabricmc.fabric.api.loot.v3.LootTableEvents.MODIFY_DROPS.register { key, context, drops ->
+            val tableId = key.unwrapKey().orElse(null)?.location()?.toString()
+            if (tableId == "minecraft:chests/ancient_city_ice_box") {
+                val server = context.level.server
+                val origin = context.getOptionalParameter(
+                    net.minecraft.world.level.storage.loot.parameters.LootContextParams.ORIGIN
+                )
+                val chestPos = if (origin != null) {
+                    BlockPos.containing(origin)
+                } else {
+                    server.overworld().respawnData.pos()
+                }
+
+                if (legendaru.item.world.SoulLimitSavedData.tryClaimUniqueSoulAt(server, chestPos)) {
+                    drops.add(ItemStack(ModItems.SOUL, 1))
+                }
             }
         }
 
