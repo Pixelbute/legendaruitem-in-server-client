@@ -4,6 +4,7 @@ import legendaru.item.config.ModConfig
 import legendaru.item.entity.ModEntities
 import legendaru.item.entity.ThunderAxeEntity
 import legendaru.item.event.ModEvents
+import legendaru.item.event.QuantumEvents
 import legendaru.item.item.ModItems
 import legendaru.item.item.ShadowBladeItem
 import legendaru.item.network.HeartAnimationPayload
@@ -75,6 +76,8 @@ object Legendaruitem : ModInitializer {
 		ModScreenHandlers.register()
 		ModItems.register()
 		ModEvents.register()
+		QuantumEvents.register()
+
 
 		LOGGER.info("Legendaruitem initialized!")
 	}

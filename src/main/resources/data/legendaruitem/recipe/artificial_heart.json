@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "TET",
+    "ERE",
+    "TET"
+  ],
+  "key": {
+    "T": "minecraft:totem_of_undying",
+    "E": "minecraft:enchanted_golden_apple",
+    "R": "minecraft:red_dye"
+  },
+  "result": {
+    "id": "legendaruitem:artificial_heart",
+    "count": 1
+  }
+}

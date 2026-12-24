@@ -84,8 +84,11 @@ class ConfigScreen(private val parent: Screen?) : Screen(Component.literal("На
         entries += Entry.IntEntry("Гастер-Бластер: перезарядка (сек)", { cfg.gasterBlasterCooldownSeconds }, { cfg.gasterBlasterCooldownSeconds = it })
         entries += Entry.IntEntry("Гастер-Бластер: расход прочности", { cfg.gasterBlasterDurabilityCost }, { cfg.gasterBlasterDurabilityCost = it })
 
-        // Ограничения мира
+        // Ограничения мира и Булава
         entries += Entry.IntEntry("Максимум булав в мире", { cfg.maxMacesInWorld }, { cfg.maxMacesInWorld = it })
+        entries += Entry.IntEntry("Булава: перезарядка (сек)", { cfg.maceCooldownSeconds }, { cfg.maceCooldownSeconds = it })
+        entries += Entry.BoolEntry("Булава: КД только в падении", { cfg.maceCooldownOnlyOnSmash }, { cfg.maceCooldownOnlyOnSmash = it })
+
         val fieldX = this.width / 2 + 65
         val fieldWidth = 85
 

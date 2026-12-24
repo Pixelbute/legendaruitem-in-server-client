@@ -15,6 +15,7 @@ import net.minecraft.world.item.CreativeModeTabs
 import net.minecraft.world.item.Item
 import net.minecraft.world.item.Rarity
 import net.minecraft.world.item.ToolMaterial
+import net.minecraft.world.item.component.ChargedProjectiles
 import net.minecraft.world.item.component.ItemAttributeModifiers
 
 object ModItems {
@@ -23,6 +24,13 @@ object ModItems {
         BuiltInRegistries.ITEM,
         HEART_KEY,
         HeartItem(Item.Properties().setId(HEART_KEY).rarity(Rarity.EPIC).fireResistant().stacksTo(16))
+    )
+
+    val ARTIFICIAL_HEART_KEY: ResourceKey<Item> = ResourceKey.create(Registries.ITEM, Legendaruitem.id("artificial_heart"))
+    val ARTIFICIAL_HEART: Item = Registry.register(
+        BuiltInRegistries.ITEM,
+        ARTIFICIAL_HEART_KEY,
+        ArtificialHeartItem(Item.Properties().setId(ARTIFICIAL_HEART_KEY).rarity(Rarity.RARE).fireResistant().stacksTo(16))
     )
 
     val SOUL_KEY: ResourceKey<Item> = ResourceKey.create(Registries.ITEM, Legendaruitem.id("soul"))
@@ -145,11 +153,13 @@ object ModItems {
             Item.Properties()
                 .setId(SCULK_CROSSBOW_KEY)
                 .durability(650)
+                .component(DataComponents.CHARGED_PROJECTILES, ChargedProjectiles.EMPTY)
                 .enchantable(15)
                 .rarity(Rarity.EPIC)
                 .fireResistant()
         )
     )
+
 
     val GASTER_BLASTER_KEY: ResourceKey<Item> = ResourceKey.create(Registries.ITEM, Legendaruitem.id("gaster_blaster"))
     val GASTER_BLASTER: Item = Registry.register(
@@ -168,11 +178,10 @@ object ModItems {
     fun register() {
         ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.INGREDIENTS).register { entries ->
             entries.accept(HEART)
-        }
-        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.INGREDIENTS).register { entries ->
-            entries.accept(HEART)
+            entries.accept(ARTIFICIAL_HEART)
             entries.accept(SOUL)
         }
+
         ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.TOOLS_AND_UTILITIES).register { entries ->
             entries.accept(SMELTING_PICKAXE)
             entries.accept(DRILL_3X3)

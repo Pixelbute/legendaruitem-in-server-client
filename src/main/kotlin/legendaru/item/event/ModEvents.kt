@@ -1,5 +1,8 @@
 package legendaru.item.event
 
+import legendaru.item.world.SculkCrossbowSavedData
+import legendaru.item.world.DragonKatanaSavedData
+import net.minecraft.world.entity.monster.warden.Warden
 import legendaru.item.item.DrillUpgradeItem
 import legendaru.item.item.HeartItem
 import legendaru.item.item.ModItems
@@ -25,6 +28,11 @@ import net.minecraft.world.item.crafting.RecipeType
 import net.minecraft.world.item.crafting.SingleRecipeInput
 import net.minecraft.world.level.block.Block
 import org.spongepowered.asm.mixin.injection.selectors.ElementNode.listOf
+import legendaru.item.config.ModConfig
+import net.fabricmc.fabric.api.event.player.AttackEntityCallback
+import net.minecraft.world.InteractionResult
+import net.minecraft.world.item.Items
+import net.minecraft.world.item.MaceItem
 
 object ModEvents {
     fun register() {
@@ -33,6 +41,81 @@ object ModEvents {
                 HeartItem.updatePlayerHealthModifier(entity, -2.0)
                 entity.drop(ItemStack(ModItems.HEART), true, false)
                 entity.sendSystemMessage(Component.literal("§cВы потеряли 1 сердце!"))
+                AttackEntityCallback.EVENT.register { player, world, hand, _, _ ->
+                    val stack = player.getItemInHand(hand)
+                    if (stack.`is`(Items.MACE)) {
+                        val cooldownSeconds = ModConfig.data.maceCooldownSeconds
+                        if (cooldownSeconds > 0) {
+                            // Если булава на перезарядке — не даём ударить
+                            if (player.cooldowns.isOnCooldown(stack)) {
+                                return@register InteractionResult.FAIL
+                            }
+
+                            // Проверяем условие срабатывания (любой удар или только в падении > 1.5 блока)
+                            val shouldTrigger = if (ModConfig.data.maceCooldownOnlyOnSmash) {
+                                MaceItem.canSmashAttack(player)
+                            } else {
+                                true
+                            }
+
+                            if (shouldTrigger && !world.isClientSide && !player.abilities.instabuild) {
+                                player.cooldowns.addCooldown(stack, cooldownSeconds * 20)
+                            }
+                        }
+                    }
+                    InteractionResult.PASS
+                }
+            }
+            var dragonEggCheckTick = 0
+            ServerTickEvents.END_SERVER_TICK.register { server ->
+                dragonEggCheckTick++
+                if (dragonEggCheckTick < 10) return@register
+                dragonEggCheckTick = 0
+
+                // Если катана уже была выдана в этом мире — сразу выходим
+                if (DragonKatanaSavedData.get(server).claimed) return@register
+
+                for (player in server.playerList.players) {
+                    if (player.inventory.contains(ItemStack(Items.DRAGON_EGG))) {
+                        if (DragonKatanaSavedData.tryClaim(server)) {
+                            val katana = ItemStack(ModItems.DRAGON_KATANA)
+                            if (!player.inventory.add(katana)) {
+                                player.drop(katana, false)
+                            }
+
+                            player.level().playSound(
+                                null, player.x, player.y, player.z,
+                                SoundEvents.ENDER_DRAGON_GROWL, SoundSource.PLAYERS, 1.0f, 1.0f
+                            )
+
+                            server.playerList.broadcastSystemMessage(
+                                Component.literal("§5[Легенда] §dИгрок §f${player.name.string} §dпервым завладел Яйцом Дракона и получил §5Катану Дракона§d!"),
+                                false
+                            )
+                            break
+                        }
+                    }
+                }
+            }
+            ServerLivingEntityEvents.AFTER_DEATH.register { entity, damageSource ->
+                val level = entity.level()
+                if (entity is Warden && level is ServerLevel) {
+                    val killer = damageSource.entity as? ServerPlayer
+                    if (killer != null && SculkCrossbowSavedData.tryClaim(level.server)) {
+                        // Дропаем Скалк-арбалет на месте смерти Вардена
+                        entity.spawnAtLocation(level, ItemStack(ModItems.SCULK_CROSSBOW))
+
+                        level.playSound(
+                            null, entity.x, entity.y, entity.z,
+                            SoundEvents.WARDEN_SONIC_BOOM, SoundSource.HOSTILE, 1.5f, 0.8f
+                        )
+
+                        level.server.playerList.broadcastSystemMessage(
+                            Component.literal("§3[Легенда] §bИгрок §f${killer.name.string} §bпервым одолел Хранителя и выбил §3Скалк-арбалет§b!"),
+                            false
+                        )
+                    }
+                }
             }
         }
 

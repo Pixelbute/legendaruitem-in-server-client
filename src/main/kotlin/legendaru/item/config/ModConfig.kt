@@ -32,8 +32,11 @@ object ModConfig {
         var gasterBlasterRange: Double = 50.0,
         var gasterBlasterCooldownSeconds: Int = 20,
         var gasterBlasterDurabilityCost: Int = 2,
-        var maxMacesInWorld: Int = 3
+        var maxMacesInWorld: Int = 3,
+        var maceCooldownSeconds: Int = 15,
+        var maceCooldownOnlyOnSmash: Boolean = true
     )
+
 
     var data: ConfigData = ConfigData()
         private set
