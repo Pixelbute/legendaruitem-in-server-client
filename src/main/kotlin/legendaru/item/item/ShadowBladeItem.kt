@@ -32,18 +32,23 @@ class ShadowBladeItem(properties: Properties) : Item(properties) {
             val level = player.level() as? ServerLevel ?: return false
             val cfg = ModConfig.data
 
-            val invisTicks = cfg.shadowBladeInvisibilitySeconds.coerceAtLeast(1) * 20
+            val fullInvisTicks = cfg.shadowBladeFullInvisibilitySeconds.coerceAtLeast(0) * 20
+            val effectInvisTicks = cfg.shadowBladeInvisibilitySeconds.coerceAtLeast(0) * 20
             val speedTicks = cfg.shadowBladeSpeedSeconds.coerceAtLeast(1) * 20
             val speedAmp = (cfg.shadowBladeSpeedLevel - 1).coerceIn(0, 255)
             val cooldownTicks = cfg.shadowBladeCooldownSeconds.coerceAtLeast(0) * 20
 
-            player.addEffect(MobEffectInstance(MobEffects.INVISIBILITY, invisTicks, 0, false, false, true))
+            if (effectInvisTicks > 0) {
+                player.addEffect(MobEffectInstance(MobEffects.INVISIBILITY, effectInvisTicks, 0, false, false, true))
+            }
             player.addEffect(MobEffectInstance(MobEffects.SPEED, speedTicks, speedAmp, false, false, true))
 
-            val syncPayload = ShadowStealthSyncPayload(player.id, invisTicks)
-            ServerPlayNetworking.send(player, syncPayload)
-            for (tracker in PlayerLookup.tracking(player)) {
-                ServerPlayNetworking.send(tracker, syncPayload)
+            if (fullInvisTicks > 0) {
+                val syncPayload = ShadowStealthSyncPayload(player.id, fullInvisTicks)
+                ServerPlayNetworking.send(player, syncPayload)
+                for (tracker in PlayerLookup.tracking(player)) {
+                    ServerPlayNetworking.send(tracker, syncPayload)
+                }
             }
 
             level.sendParticles(ParticleTypes.LARGE_SMOKE, player.x, player.y + 1.0, player.z, 35, 0.4, 0.6, 0.4, 0.05)
@@ -80,7 +85,8 @@ class ShadowBladeItem(properties: Properties) : Item(properties) {
     ) {
         val cfg = ModConfig.data
         tooltipAdder.accept(Component.literal("§5Способность (ПКМ / бинд):"))
-        tooltipAdder.accept(Component.literal("§7• Полная невидимость (скрывает броню и меч) на §f${cfg.shadowBladeInvisibilitySeconds} сек."))
+        tooltipAdder.accept(Component.literal("§7• Полная невидимость (без брони) на §f${cfg.shadowBladeFullInvisibilitySeconds} сек."))
+        tooltipAdder.accept(Component.literal("§7• Эффект невидимости на §f${cfg.shadowBladeInvisibilitySeconds} сек."))
         tooltipAdder.accept(Component.literal("§7• Скорость §f${toRoman(cfg.shadowBladeSpeedLevel)} §7на §f${cfg.shadowBladeSpeedSeconds} сек."))
         tooltipAdder.accept(Component.literal("§8Перезарядка: ${cfg.shadowBladeCooldownSeconds} сек."))
         super.appendHoverText(stack, context, display, tooltipAdder, flag)

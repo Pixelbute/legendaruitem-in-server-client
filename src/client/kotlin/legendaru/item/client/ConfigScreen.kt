@@ -55,7 +55,8 @@ class ConfigScreen(private val parent: Screen?) : Screen(Component.literal("На
         entries += Entry.IntEntry("Кирка: макс. вёдер лавы", { cfg.maxLavaBuckets }, { cfg.maxLavaBuckets = it })
 
         // Теневой клинок
-        entries += Entry.IntEntry("Теневой клинок: невидимость (сек)", { cfg.shadowBladeInvisibilitySeconds }, { cfg.shadowBladeInvisibilitySeconds = it })
+        entries += Entry.IntEntry("Клинок: полная невидимость (сек)", { cfg.shadowBladeFullInvisibilitySeconds }, { cfg.shadowBladeFullInvisibilitySeconds = it })
+        entries += Entry.IntEntry("Клинок: эффект невидимости (сек)", { cfg.shadowBladeInvisibilitySeconds }, { cfg.shadowBladeInvisibilitySeconds = it })
         entries += Entry.IntEntry("Теневой клинок: скорость (сек)", { cfg.shadowBladeSpeedSeconds }, { cfg.shadowBladeSpeedSeconds = it })
         entries += Entry.IntEntry("Теневой клинок: уровень скорости", { cfg.shadowBladeSpeedLevel }, { cfg.shadowBladeSpeedLevel = it })
         entries += Entry.IntEntry("Теневой клинок: перезарядка (сек)", { cfg.shadowBladeCooldownSeconds }, { cfg.shadowBladeCooldownSeconds = it })
